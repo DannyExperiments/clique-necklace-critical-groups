@@ -1,0 +1,43 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Critical groups of necklaces of complete graphs}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}Attach a complete graph of order n to each edge of a cycle of length r. An integral Laplacian presentation gives the complete critical group and proves Tamimi's Conjecture 4.4.2 for all r and n at least three.\end{abstract}
+\maketitle
+\section{The conjecture}
+Let $r,n\ge3$. Index a cycle by $v_i$ for $i\in\mathbb Z/r$. For every $i$ add $n-2$ new vertices $w_{ij}$ and complete these vertices and $v_i,v_{i+1}$ to a clique. Keep a single copy of the edge $v_iv_{i+1}$. The critical group $K$ is the group of integral divisors of degree zero modulo the image of the graph Laplacian. Tamimi conjectured the following decomposition after computing small examples \cite{source}.
+\begin{theorem}
+Put $N=r(n-2)$. Then
+\[
+K\cong(\mathbb Z/n\mathbb Z)^{N-2}\oplus\mathbb Z/(2rn)\mathbb Z .
+\]
+\end{theorem}
+\begin{proof}
+Write $e_z$ for the basis divisor at $z$. Use generators $d_i=e_{v_{i+1}}-e_{v_i}$ and $y_{ij}=e_{w_{ij}}-e_{v_i}$. Their sole relation is $\sum_i d_i=0$. Indeed, omitting the closing edge gives the differences along a spanning tree, an integral basis. Set $S_i=\sum_j y_{ij}$ and $t_i=d_i+S_i$.
+In clique $i$ the Laplacian at a vertex $z$ is $n e_z$ minus the sum of the clique vertices. Its columns at $w_{ij},v_i,v_{i+1}$ are consequently $n y_{ij}-t_i,-t_i,n d_i-t_i$. After imposing the private columns, $nS_i=(n-2)t_i$. Thus $nd_i-t_i=n(t_i-S_i)-t_i=t_i$. The two clique contributions at $v_i$ now impose exactly $t_{i-1}=t_i$.
+Call their common value $t$ and eliminate $d_i=t-S_i$. Reindex the $N$ private generators as $y_1,\ldots,y_N$. The presentation is
+\[
+ny_j=t\quad(1\le j\le N),\qquad \sum_j y_j=rt .
+\]
+Solve the sum relation for $y_N$. Its former relation becomes $(nr-N)t=2rt=0$. Eliminate $t=ny_1$, and for $2\le j<N$ change basis to $y_j-y_1$. The resulting relations are $2rn y_1=0$ and $n(y_j-y_1)=0$, independently. Each elimination uses a coefficient of magnitude one, so it preserves integral torsion.
+\end{proof}
+\section{Smallest example and comparison}
+For $r=n=3$ the reduced Laplacian has Smith diagonal $1,1,1,3,18$, giving order 54. The triangular case is covered by results on polygon flowers \cite{flower}. The order also follows from the edge-corona spanning-tree count \cite{corona}. Orders alone cannot determine invariant factors.
+
+\section*{Verification and disclosure}
+The proof and prior-work comparison were reviewed internally with AI assistance.
+The accompanying Lean file verifies the integer coefficient obtained on eliminating the last private vertex. The finite checks are diagnostics.
+The paper has not undergone external peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

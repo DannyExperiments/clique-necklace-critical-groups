@@ -1,0 +1,2 @@
+'CliqueNecklace.closingCoefficient' depends on axioms: [propext, Quot.sound]
+'CliqueNecklace.lastPrivateRelation' depends on axioms: [propext, Quot.sound]
